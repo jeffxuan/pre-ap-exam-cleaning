@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">ExamClean icon</title>
+  <desc id="desc">A shield with a check mark and quiet notification lines.</desc>
+  <defs>
+    <linearGradient id="shield" x1="48" y1="24" x2="210" y2="226" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1F8A70"/>
+      <stop offset="0.52" stop-color="#1867A3"/>
+      <stop offset="1" stop-color="#293241"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#F6F8FB"/>
+  <path d="M128 28l78 28v58c0 52-30 91-78 114-48-23-78-62-78-114V56l78-28z" fill="url(#shield)"/>
+  <path d="M88 130l27 27 58-70" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 72h36M58 100h24M174 184h28" fill="none" stroke="#FFB703" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="198" cy="66" r="14" fill="#E76F51"/>
+</svg>

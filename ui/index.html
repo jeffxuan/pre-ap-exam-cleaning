@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ExamClean</title>
+  <link rel="icon" href="/assets/examclean-icon.svg">
+  <link rel="stylesheet" href="/ui/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/assets/examclean-icon.svg" alt="" width="48" height="48">
+      <div>
+        <h1>ExamClean</h1>
+        <p>Pre-exam cleanup for Bluebook/AP testing</p>
+      </div>
+    </div>
+    <div id="statusPill" class="status-pill neutral">Not scanned</div>
+  </header>
+
+  <main>
+    <section class="actions-band">
+      <div class="actions-copy">
+        <h2>Pre-Exam Console</h2>
+        <p>Run this before opening Bluebook. Clean All may close this browser window; reopen ExamClean.command to rescan.</p>
+      </div>
+      <div class="actions">
+        <button id="scanBtn" class="primary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 105.29 11.58l3.56 3.57 1.3-1.3-3.57-3.56A7 7 0 0011 4zm0 2a5 5 0 110 10 5 5 0 010-10z"/></svg>
+          Scan
+        </button>
+        <button id="cleanBtn" class="danger">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.1 8.7-8 10-4.9-1.3-8-5-8-10V7l8-4zm3.7 7.3l-1.4-1.4-3.8 3.8-1.8-1.8-1.4 1.4 3.2 3.2 5.2-5.2z"/></svg>
+          Clean All
+        </button>
+        <button id="vpnBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4V7zm2 2v6h12V9H6zm3 8h6v2H9v-2z"/></svg>
+          VPN Only
+        </button>
+        <button id="reportsBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9l5 5v11H5V4zm8 1.8V10h4.2L13 5.8zM8 13h8v2H8v-2zm0 4h8v2H8v-2z"/></svg>
+          Reports
+        </button>
+      </div>
+    </section>
+
+    <section class="summary-grid">
+      <div class="metric">
+        <span class="label">Risky Items</span>
+        <strong id="riskCount">-</strong>
+      </div>
+      <div class="metric">
+        <span class="label">Last Action</span>
+        <strong id="lastAction">Ready</strong>
+      </div>
+      <div class="metric">
+        <span class="label">Report</span>
+        <strong id="reportPath">Not generated</strong>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">
+        <h2>Findings</h2>
+        <button id="rawToggle" class="text-button">Show raw output</button>
+      </div>
+      <div id="findings" class="findings empty">Run a scan to see what needs to close.</div>
+      <pre id="rawOutput" class="raw" hidden></pre>
+    </section>
+
+    <section>
+      <h2>Final Checklist</h2>
+      <ul class="checklist">
+        <li>Turn on Do Not Disturb / Focus.</li>
+        <li>Confirm VPN/proxy menu bar icons are gone.</li>
+        <li>Plug in power and keep Wi-Fi stable.</li>
+        <li>Close ExamClean and this browser tab before opening Bluebook.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <button id="shutdownBtn" class="text-button">Quit ExamClean UI</button>
+  </footer>
+
+  <script>
+    window.EXAMCLEAN_TOKEN = "__EXAMCLEAN_TOKEN__";
+  </script>
+  <script src="/ui/app.js"></script>
+</body>
+</html>

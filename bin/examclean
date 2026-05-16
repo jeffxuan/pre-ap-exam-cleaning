@@ -1,0 +1,72 @@
+#!/usr/bin/env zsh
+set -u
+
+SCRIPT_DIR="${0:A:h}"
+REPO_ROOT="${SCRIPT_DIR:h}"
+source "$REPO_ROOT/lib/examclean-core.zsh"
+
+QUIT_RISKY=false
+NO_REPORT=false
+CLEAN_VPN_ONLY=false
+
+for arg in "$@"; do
+  case "$arg" in
+    --quit-risky|--clean) QUIT_RISKY=true ;;
+    --clean-vpn) QUIT_RISKY=true; CLEAN_VPN_ONLY=true ;;
+    --no-report) NO_REPORT=true ;;
+    --help|-h)
+      cat <<'HELP'
+ExamClean
+
+Usage:
+  bin/examclean
+  bin/examclean --clean
+  bin/examclean --clean-vpn
+  bin/examclean --no-report
+
+ExamClean runs before Bluebook, helps close risky apps/background processes,
+writes a local report, then exits. It is not an exam-time background monitor.
+HELP
+      exit 0
+      ;;
+    *)
+      examclean_say "Unknown option: $arg" >&2
+      exit 2
+      ;;
+  esac
+done
+
+examclean_scan
+if $CLEAN_VPN_ONLY; then
+  examclean_keep_only_vpn_targets
+fi
+examclean_print_text
+
+if $QUIT_RISKY && (( ${#EXAMCLEAN_FINDINGS} > 0 )); then
+  examclean_say ""
+  examclean_say "Cleaning risky apps and background processes..."
+  examclean_cleanup_risky_items
+  for result in "${EXAMCLEAN_CLEANUP_RESULTS[@]}"; do
+    examclean_say "- $result"
+  done
+  examclean_scan
+  if $CLEAN_VPN_ONLY; then
+    examclean_keep_only_vpn_targets
+  fi
+  examclean_say ""
+  examclean_say "After cleanup rescan:"
+  examclean_print_text
+elif (( ${#EXAMCLEAN_FINDINGS} > 0 )); then
+  examclean_say ""
+  examclean_say "To close risky apps and matched background processes, run:"
+  examclean_say "  bin/examclean --clean"
+  examclean_say "To only clean VPN/proxy items, run:"
+  examclean_say "  bin/examclean --clean-vpn"
+fi
+
+if ! $NO_REPORT; then
+  examclean_write_text_report
+  examclean_say ""
+  examclean_say "Report saved:"
+  examclean_say "  $EXAMCLEAN_LAST_REPORT"
+fi
